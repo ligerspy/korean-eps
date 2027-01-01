@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korean EPS · कोरियन ईपीएस</title>
+<meta name="description" content="EPS Korean practice for Nepali students: daily words, flashcards, quiz and Hangul chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+<link rel="preload" as="image" href="logo.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="script" href="data.js">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans KR','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f4f6fb;color:#17203a}
+header{background:linear-gradient(135deg,#0b3d91,#c60c30);color:#fff;padding:28px 18px 22px;text-align:center}
+header h1{margin:0;font-size:2rem;font-weight:900}header p{margin:8px 0 0;opacity:.92}
+nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;gap:6px;overflow-x:auto;padding:10px;z-index:5}
+nav a{color:#0b3d91;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:999px;background:#eaf0ff;white-space:nowrap;font-size:.92rem}
+main{max-width:980px;margin:auto;padding:18px 14px 50px}
+section{background:#fff;border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 4px 18px rgba(20,30,60,.07)}
+h2{margin:0 0 6px;color:#0b3d91}.sub{color:#5a657f;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.word{border:1px solid #e3e8f5;border-radius:14px;padding:14px;background:#fbfcff}
+.ko{font-size:1.35rem;font-weight:900}.rom{color:#c60c30;font-weight:700;font-size:.9rem}.ne{margin-top:6px}.en{color:#5a657f;font-size:.9rem}.cat{display:inline-block;margin-top:8px;background:#fff0f3;color:#c60c30;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700}
+button{font:inherit;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;background:#0b3d91;color:#fff}
+button.alt{background:#eaf0ff;color:#0b3d91}button.good{background:#0a7a42}button.learn{background:#e67e22}button.speak{background:#fff;color:#0b3d91;border:1px solid #d5def5;padding:6px 10px;border-radius:999px;font-size:.85rem;margin-top:8px}
+input,select{font:inherit;width:100%;padding:12px;border:1px solid #ccd6ee;border-radius:12px;margin:6px 0 14px}
+.flash{perspective:1000px;max-width:520px;margin:auto}
+.card{position:relative;height:260px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:linear-gradient(135deg,#0b3d91,#1b6ac9);color:#fff}
+.face.back{transform:rotateY(180deg);background:linear-gradient(135deg,#c60c30,#e6496d)}
+.face .ko{font-size:2.4rem}.hint{opacity:.85;font-size:.9rem;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.progress{text-align:center;color:#5a657f;font-weight:700;margin-top:10px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:#eaf0ff;color:#17203a}
+.opt.correct{background:#d7f5e3}.opt.wrong{background:#ffe0e0}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #e3e8f5;padding:10px;text-align:center}th{background:#eaf0ff;color:#0b3d91}
+.big{font-size:1.5rem;font-weight:900}
+footer{text-align:center;color:#5a657f;padding:20px}
+section.page{display:none}section.page.active{display:block}
+nav a.active{background:#0b3d91;color:#fff}
+.contact-btns{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:18px auto 4px}
+.contact-btn{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-weight:800;padding:15px 18px;border-radius:14px;font-size:1.02rem}
+.contact-btn .ic{flex:0 0 auto;width:38px;height:38px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.contact-btn .ic svg{width:24px;height:24px;display:block}
+.contact-btn small{display:block;font-weight:600;opacity:.9;font-size:.85rem}
+.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}.wa{background:#25d366}
+@media(max-width:560px){header h1{font-size:1.55rem}.face .ko{font-size:1.9rem}section{padding:16px}}
+
+#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(135deg,#0b3d91,#2563eb 55%,#7c3aed);color:#fff;text-align:center;transition:opacity .45s ease;cursor:pointer}
+#splash.hide{opacity:0;pointer-events:none}
+#splash img{width:150px;height:150px;border-radius:34px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:splashPop .9s cubic-bezier(.2,1.4,.4,1) both}
+#splash h1{margin:0;font-size:2.1rem;font-weight:900;animation:splashUp .7s .25s ease both}
+#splash p{margin:0;opacity:.92;animation:splashUp .7s .4s ease both}
+@keyframes splashPop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes splashUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+header .logo{width:74px;height:74px;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.3);margin-bottom:10px}
+
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.hcard{border:1px solid #e3e8f5;border-radius:14px;padding:14px;background:#fbfcff;text-align:center}
+.hcard .letter{font-size:2.1rem;font-weight:900;color:#0b3d91;line-height:1.1}
+.hcard .nepron{font-size:1.15rem;font-weight:800;margin-top:4px}
+.hcard .rom2{color:#8a94ad;font-size:.78rem}
+.hcard .ex{margin-top:8px;border-top:1px dashed #d5def5;padding-top:8px}
+.hcard .exko{font-weight:900;font-size:1.05rem}
+.hcard .exne{color:#37415c;font-size:.92rem}
+
+/* v31: skeleton loaders, empty states, layout-shift guards */
+html{scrollbar-gutter:stable}
+img{max-width:100%;height:auto}
+#splash img,header .logo{aspect-ratio:1/1;object-fit:cover}
+#count{min-height:1.4em}
+.progress{min-height:1.4em}
+.word,.hcard{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.skel{border:1px solid #e3e8f5;border-radius:14px;padding:14px;background:#fbfcff;min-height:150px}
+.skel .bar{height:16px;border-radius:8px;margin:10px 0;background:linear-gradient(90deg,#e6ecf8 25%,#f4f7fd 50%,#e6ecf8 75%);background-size:200% 100%;animation:skelShine 1.2s infinite}
+.skel .bar.big{height:26px;width:60%}.skel .bar.small{width:40%}
+@keyframes skelShine{from{background-position:200% 0}to{background-position:-200% 0}}
+.empty{grid-column:1/-1;text-align:center;padding:34px 16px;border:2px dashed #d5def5;border-radius:16px;background:#fbfcff;color:#5a657f}
+.empty .big-ic{font-size:2.2rem}
+.show-more{grid-column:1/-1;text-align:center;padding:8px}
+@media(prefers-reduced-motion:reduce){.skel .bar{animation:none}.card{transition:none}}
+
+/* ===== v33 PREVIEW: liquid glass / bento / premium dark ===== */
+:root{--bg:#07030f;--ink:#f7f4ff;--muted:#b9b0d6;--violet:#7c3aed;--violet2:#a855f7;--blue:#2563eb;--red:#e11d48;--cyan:#22d3ee;--glass:rgba(255,255,255,.075);--glass2:rgba(255,255,255,.12);--line:rgba(255,255,255,.16)}
+html{scroll-behavior:smooth}
+body{font-family:Inter,'Noto Sans KR','Noto Sans Devanagari',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(560px 380px at 12% -5%,rgba(124,58,237,.55),transparent 65%),
+ radial-gradient(520px 360px at 92% 8%,rgba(225,29,72,.34),transparent 65%),
+ radial-gradient(640px 460px at 50% 105%,rgba(37,99,235,.42),transparent 65%),
+ linear-gradient(180deg,#0b0618,#07030f 45%,#0d0722)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:26px 26px;mask-image:linear-gradient(180deg,black,transparent 78%)}
+h1,h2,h3,.ko,.letter{font-family:'Space Grotesk','Noto Sans KR','Noto Sans Devanagari',sans-serif;letter-spacing:-.02em}
+header{background:transparent;padding:34px 16px 8px;text-align:left;max-width:1120px;margin:auto}
+.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}
+.hero-main,.hero-side,.feature,.bento-card{position:relative;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,var(--glass2),var(--glass));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22);overflow:hidden}
+.hero-main{padding:30px}.hero-main::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-150px;background:radial-gradient(circle,rgba(168,85,247,.75),transparent 68%);filter:blur(8px)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+header h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:.98;margin:16px 0 12px;position:relative}
+.grad{background:linear-gradient(90deg,#fff,#c4b5fd 38%,#fda4af 68%,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--muted);font-size:1.05rem;max-width:620px;position:relative}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-weight:800;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(90deg,var(--violet),var(--red));transition:.25s}
+.btn.ghost{background:rgba(255,255,255,.08)} .btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(124,58,237,.45)}
+.arrow{display:inline-block;animation:arrowMove 1.25s ease-in-out infinite}@keyframes arrowMove{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;position:relative}
+.stat{padding:14px;border-radius:18px;background:rgba(0,0,0,.24);border:1px solid var(--line)} .stat b{font-size:1.45rem;display:block}.stat span{color:var(--muted);font-size:.82rem}
+.hero-side{padding:18px;display:flex;flex-direction:column;gap:14px}
+.logo-row{display:flex;align-items:center;gap:14px} header .logo{width:64px;height:64px;border-radius:18px;margin:0}
+.terminal{background:rgba(3,0,12,.78);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;line-height:1.75;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.term-head{display:flex;gap:7px;margin-bottom:10px}.dot{width:11px;height:11px;border-radius:50%}.r{background:#fb7185}.y{background:#facc15}.g{background:#4ade80}
+.term-dim{color:#9f94c7}.term-ok{color:#4ade80}.term-ko{color:#fda4af;font-weight:700}.cursor{display:inline-block;width:8px;height:15px;background:#c4b5fd;vertical-align:-2px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.sparkle{position:absolute;color:#e9d5ff;text-shadow:0 0 18px #a855f7;animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+nav{top:12px;margin:14px auto 4px;max-width:1120px;width:calc(100% - 24px);border:1px solid var(--line);border-radius:999px;background:rgba(18,10,38,.58);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 18px 50px rgba(0,0,0,.38);padding:8px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{display:inline-flex;align-items:center;gap:7px;color:#ddd6fe;background:transparent;transition:.22s;border:1px solid transparent}
+nav a svg{width:17px;height:17px;flex:0 0 auto} nav a:hover{transform:translateY(-2px);background:rgba(255,255,255,.1);color:#fff}
+nav a.active{background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;border-color:rgba(255,255,255,.25);box-shadow:0 10px 26px rgba(124,58,237,.45)}
+main{max-width:1120px;padding:16px 14px 56px}
+section{background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:30px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%)}
+section.page.active{animation:pageIn .45s ease both}@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{color:#fff;font-size:clamp(1.55rem,3.4vw,2.25rem);display:flex;align-items:center;gap:11px}
+h2 .hicon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--red));box-shadow:0 12px 28px rgba(124,58,237,.45)}h2 .hicon svg{width:22px;height:22px}
+.sub{color:var(--muted)} h3{color:#e9d5ff;margin-top:26px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.feature{padding:20px;transition:.28s}.feature:hover,.word:hover,.hcard:hover,.bento-card:hover{transform:translateY(-6px) scale(1.012);border-color:rgba(196,181,253,.65);box-shadow:0 26px 60px rgba(0,0,0,.46),0 0 0 1px rgba(168,85,247,.18),inset 0 1px 0 rgba(255,255,255,.25)}
+.feature .fic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#2563eb);margin-bottom:12px}.feature:nth-child(2) .fic{background:linear-gradient(135deg,#e11d48,#f59e0b)}.feature:nth-child(3) .fic{background:linear-gradient(135deg,#0891b2,#22c55e)}
+.feature svg{width:24px;height:24px}.feature h3{margin:0 0 7px;color:#fff}.feature p{margin:0;color:var(--muted);line-height:1.55}.feature a{color:#c4b5fd;font-weight:800;text-decoration:none;display:inline-block;margin-top:13px}
+.bento{display:grid;grid-template-columns:1.25fr .75fr .75fr;gap:14px;margin:18px 0}.bento-card{padding:20px;min-height:132px;transition:.28s}.bento-card.big{grid-row:span 2;background:linear-gradient(150deg,rgba(124,58,237,.5),rgba(225,29,72,.28))}.bento-card b{font-size:1.25rem}.bento-card p{color:var(--muted);line-height:1.55}
+.grid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+.word,.hcard{position:relative;border:1px solid var(--line);border-radius:22px;padding:17px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.045));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:.28s;overflow:hidden}
+.word::before,.hcard::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#7c3aed,#e11d48,#f59e0b,#22c55e,#2563eb)}
+.word .spark{position:absolute;right:13px;top:10px;color:#ddd6fe;opacity:.75}
+.ko{color:#fff}.rom{color:#fda4af}.ne{color:#f3efff;font-weight:650}.en{color:var(--muted)}
+.cat{background:rgba(124,58,237,.24);color:#ddd6fe;border:1px solid rgba(196,181,253,.35)}
+button{background:linear-gradient(90deg,var(--violet),var(--blue));transition:.22s;box-shadow:0 10px 24px rgba(37,99,235,.28)}button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+button.alt{background:rgba(255,255,255,.1);color:#ede9fe;border:1px solid var(--line)}button.good{background:linear-gradient(90deg,#059669,#22c55e)}button.learn{background:linear-gradient(90deg,#ea580c,#f59e0b)}
+button.speak{background:rgba(255,255,255,.09);color:#ddd6fe;border:1px solid var(--line);box-shadow:none}
+input,select{background:rgba(5,2,18,.55);color:#fff;border:1px solid var(--line);border-radius:16px;outline:none}input:focus,select:focus{border-color:#a855f7;box-shadow:0 0 0 4px rgba(168,85,247,.2)}select option{color:#111}
+.cat-chips{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 18px}
+.chip{padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#ddd6fe;font-weight:750;box-shadow:none}
+.chip small{opacity:.72;margin-left:5px}.chip:hover{transform:translateY(-2px)}.chip.active{background:linear-gradient(90deg,var(--violet),var(--red));color:#fff}
+.flash{max-width:620px}.card{height:300px}.face{border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,rgba(124,58,237,.88),rgba(37,99,235,.82));backdrop-filter:blur(18px);box-shadow:0 28px 70px rgba(0,0,0,.45)}.face.back{background:linear-gradient(145deg,rgba(225,29,72,.9),rgba(245,158,11,.78))}
+.opt{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.opt:hover{background:rgba(124,58,237,.3)}.opt.correct{background:rgba(34,197,94,.3)}.opt.wrong{background:rgba(225,29,72,.35)}
+.progress{color:var(--muted)} .hcard .letter{color:#fff}.hcard .ex{border-top-color:var(--line)}.hcard .exne{color:#ddd6fe}
+.empty,.skel{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--muted)}footer{color:var(--muted)}footer a{color:#c4b5fd}
+#splash{background:radial-gradient(600px 420px at 20% 10%,rgba(124,58,237,.8),transparent 65%),radial-gradient(520px 380px at 85% 90%,rgba(225,29,72,.55),transparent 65%),#07030f}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.features{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr}.bento-card.big{grid-column:span 2}}
+@media(max-width:560px){header{padding-top:18px}.hero-main{padding:22px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat b{font-size:1.1rem}section{padding:19px;border-radius:24px}.bento{grid-template-columns:1fr}.bento-card.big{grid-column:auto}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}nav{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5785011018038168" crossorigin="anonymous"></script>
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0618"><script>if("serviceWorker" in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(_reloaded)return;_reloaded=true;location.reload()});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}</script>
+</head>
+<body>
+<div id="splash" onclick="hideSplash()"><picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Korean EPS logo" width="512" height="512" fetchpriority="high" decoding="async"></picture><h1>Korean EPS</h1><p>कोरियन ईपीएस · हरेक दिन १० शब्द सिकौं </p></div>
+
+<header><div class="hero">
+<div class="hero-main"><span class="sparkle" style="right:28px;top:24px">✦</span><span class="sparkle" style="right:90px;bottom:34px;animation-delay:.8s">✦</span>
+<span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg> EPS-TOPIK Practice</span>
+<h1>Korean EPS<br><span class="grad">कोरियन ईपीएस</span></h1>
+<p>नेपाली विद्यार्थीका लागि दैनिक शब्द, flashcards, quiz, listening र Hangul अभ्यास। एउटै ठाउँमा, सजिलो तरिकाले।</p>
+<div class="hero-cta"><a class="btn" href="#daily">आजका १० शब्द <span class="arrow">→</span></a><a class="btn ghost" href="#quiz">Quiz सुरु गर्नुहोस् <span class="arrow">→</span></a></div>
+<div class="stats"><div class="stat"><b id="statWords">894</b><span>शब्द</span></div><div class="stat"><b id="statCats">21</b><span>Category</span></div><div class="stat"><b>20</b><span>Model प्रश्न</span></div></div></div>
+<div class="hero-side"><div class="logo-row"><picture><source srcset="logo.webp" type="image/webp"><img class="logo" src="logo.png" alt="Korean EPS logo" width="512" height="512"></picture><div><b style="font-size:1.15rem">आजको अभ्यास</b><div style="color:var(--muted)">Daily 10 बाट सुरु गर्नुहोस्</div></div></div>
+<div class="terminal" aria-label="Practice demo"><div class="term-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-dim">korean-eps · practice</span></div>
+<div><span class="term-dim">$</span> daily-10 --start</div>
+<div><span class="term-ok">✓</span> <span class="term-ko">안녕하세요</span> <span class="term-dim">annyeonghaseyo</span></div>
+<div><span class="term-ok">✓</span> नमस्ते · Hello</div>
+<div><span class="term-dim">$</span> quiz --questions 10 <span class="cursor"></span></div></div>
+<div class="bento-card" style="min-height:auto"><b>सुन्नुहोस्, बोल्नुहोस्, सम्झनुहोस्</b><p>हरेक शब्दमा उच्चारण सुन्ने button छ।</p></div>
+</div></div></header>
+<nav>
+<a href="#daily" data-page="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>आजका १० शब्द</a><a href="#flash" data-page="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Flashcards</a><a href="#words" data-page="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>शब्द सूची</a><a href="#quiz" data-page="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>Quiz</a><a href="#model" data-page="model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Model प्रश्न</a><a href="#listening" data-page="listening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-4ZM21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-4Z"/></svg>Listening</a><a href="#hangul" data-page="hangul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>Hangul</a><a href="#contact" data-page="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Contact</a>
+</nav>
+<main>
+<section id="daily" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>आजका १० शब्द · Daily 10</h2><p class="sub">हरेक दिन नयाँ १० शब्द आउँछन्। button थिचेर उच्चारण सुन्नुहोस्।</p><div class="features">
+<article class="feature"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div><h3>Flashcards</h3><p>Card उल्टाएर अर्थ सम्झनुहोस्। थाहा भएको र सिक्दै गरेको छुट्याउनुहोस्।</p><a href="#flash">अभ्यास गर्नुहोस् <span class="arrow">→</span></a></article>
+<article class="feature"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></div><h3>Quiz र Model प्रश्न</h3><p>१० quiz प्रश्न र २० EPS model प्रश्न, उत्तरपछि नेपाली व्याख्यासहित।</p><a href="#model">प्रश्न हेर्नुहोस् <span class="arrow">→</span></a></article>
+<article class="feature"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-4ZM21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-4Z"/></svg></div><h3>Listening अभ्यास</h3><p>कोरियन आवाज सुनेर सही नेपाली अर्थ छान्नुहोस्।</p><a href="#listening">सुन्न सुरु गर्नुहोस् <span class="arrow">→</span></a></article></div>
+<div class="bento"><div class="bento-card big"><span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Daily Goal</span><h3 style="color:#fff;font-size:1.6rem;margin:14px 0 6px">हरेक दिन १० शब्द</h3><p>सानो अभ्यास, हरेक दिन। EPS तयारीका लागि यही बानी सबैभन्दा काम लाग्छ।</p></div>
+<div class="bento-card"><b>21 Category</b><p>क्रियापददेखि safety सम्म, विषयअनुसार शब्द।</p></div>
+<div class="bento-card"><b>Hangul Chart</b><p>अक्षर, नेपाली उच्चारण र उदाहरण शब्द।</p></div>
+<div class="bento-card"><b>894 शब्द</b><p>Admin बाट थपिएका नयाँ शब्द पनि यही सूचीमा आउँछन्।</p></div>
+<div class="bento-card"><b>Free Practice</b><p>Login चाहिँदैन। खोलेर सिधै अभ्यास गर्नुहोस्।</p></div></div><div class="grid" id="dailyGrid"><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div></div></section>
+
+<section id="flash" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>Flashcards</h2><p class="sub">Card मा click गरेर उल्टाउनुहोस्।</p>
+<div class="flash"><div class="card" id="card" onclick="this.classList.toggle('flipped')">
+<div class="face front"><div class="ko" id="fKo"></div><div id="fRom"></div><div class="hint">Click गरेर अर्थ हेर्नुहोस्</div></div>
+<div class="face back"><div class="big" id="fNe"></div><div id="fEn"></div><div class="hint" id="fCat"></div></div>
+</div></div>
+<div class="row"><button class="speak" onclick="speak(current.ko)">सुन्नुहोस्</button></div>
+<div class="row"><button class="good" onclick="mark(true)">Aauchha</button><button class="learn" onclick="mark(false)">Ajhai sikdai</button><button class="alt" onclick="nextCard()">Next →</button></div>
+<p class="progress" id="fProg"></p></section>
+
+<section id="words" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>शब्द सूची · Word List</h2><p class="sub" id="count"></p>
+<input id="search" type="search" placeholder="Search: Korean / Nepali / English / pronunciation..." oninput="debouncedRenderList()">
+<div class="cat-chips" id="catChips" aria-label="Category छान्नुहोस्"></div><select id="catFilter" onchange="renderList()" aria-label="Category filter"><option value="">सबै Category</option></select>
+<div class="grid" id="list"><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div></div></section>
+
+<section id="quiz" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span>Quiz · 10 Questions</h2><p class="sub">Korean शब्दको सही नेपाली अर्थ छान्नुहोस्।</p>
+<div id="quizBox"><button onclick="startQuiz()">Quiz सुरु गर्नुहोस् →</button></div></section>
+
+
+<section id="model" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>EPS Model प्रश्न</h2><p class="sub">EPS-TOPIK शैलीका २० वटा model प्रश्न · सही उत्तर छान्नुहोस्, उत्तरपछि नेपालीमा व्याख्या आउँछ।</p>
+<div id="modelBox"><button onclick="startModel()">Model प्रश्न सुरु गर्नुहोस् →</button></div></section>
+
+<section id="listening" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-4ZM21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-4Z"/></svg></span>Listening Test</h2><p class="sub">आवाज सुन्नुहोस् र सही नेपाली अर्थ छान्नुहोस्। १० प्रश्न।  फेरि सुन्न button थिच्नुहोस्।</p>
+<div id="listenBox"><button onclick="startListen()">Listening सुरु गर्नुहोस् →</button></div></section>
+
+<section id="hangul" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg></span>हाङ्गुल चार्ट</h2><p class="sub">कोरियन अक्षर नेपाली उच्चारणसँगै · हरेक अक्षरमा उदाहरण शब्द र त्यसको नेपाली अर्थ पनि छ।  थिचेर आवाज सुन्नुहोस्।</p>
+<h3>व्यञ्जन वर्ण</h3><div class="hgrid" id="cons"><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div></div>
+<h3>दोहोरो व्यञ्जन</h3><div class="hgrid" id="dcons"><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div></div>
+<h3>स्वर वर्ण</h3><div class="hgrid" id="vows"><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div><div class="skel" aria-hidden="true"><div class="bar big"></div><div class="bar"></div><div class="bar small"></div></div></div></section>
+
+<section id="about" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></span>About · हाम्रो बारेमा</h2><p>Korean EPS (कोरियन ईपीएस) नेपाली विद्यार्थीहरूका लागि बनाइएको free practice website हो। यहाँ EPS-TOPIK का लागि चाहिने दैनिक कोरियन शब्द, flashcards, quiz र Hangul chart सजिलै अभ्यास गर्न सकिन्छ।</p><p>यो website Darshan ले आफैं Korean सिक्दै गर्दा, अरू नेपाली विद्यार्थीलाई पनि मद्दत होस् भनेर बनाएको हो। हरेक दिन १० शब्द सिक्ने बानीले EPS exam को तयारी बलियो हुन्छ।</p></section>
+<section id="privacy" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-6"/></svg></span>Privacy Policy</h2><p>यो website ले तपाईंको नाम, email वा personal जानकारी माग्दैन। Quiz र flashcard को progress तपाईंको आफ्नै browser मा मात्र रहन्छ।</p><p>भविष्यमा यो website मा Google AdSense जस्ता third-party advertising service ले ads देखाउन सक्छ। Google लगायतका third-party vendor ले cookies प्रयोग गरेर तपाईंको अघिल्लो visit को आधारमा ads देखाउन सक्छन्। तपाईंले Google Ads Settings बाट personalized ads बन्द गर्न सक्नुहुन्छ।</p><p>यो policy समयसँगै update हुन सक्छ।</p></section>
+<section id="contact" class="page"><h2><span class="hicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>Contact · सम्पर्क</h2><p>यो website <b>Darshan</b> ले बनाएको हो। सुझाव, शब्द थप्ने अनुरोध वा गल्ती देखाउनु भएमा तलका button बाट सम्पर्क गर्नुहोस्।</p>
+<div class="contact-btns">
+<a class="contact-btn fb" id="fbLink" href="https://www.facebook.com/profile.php?id=100073619439382" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-label="Facebook"><path fill="#1877F2" d="M13.5 21.5v-7.2h2.42l.36-2.8H13.5V9.7c0-.81.23-1.36 1.39-1.36h1.48V5.85c-.26-.03-1.14-.11-2.16-.11-2.14 0-3.61 1.31-3.61 3.7v2.06H8.17v2.8h2.43v7.2h2.9z"/></svg></span><span>Facebook · Darshan Ghimire<small>Facebook मा message गर्नुहोस्</small></span></a>
+<a class="contact-btn ig" href="https://instagram.com/its_meeeee07" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-label="Instagram"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="url(#igGrad)"/></svg></span><span>Instagram · @its_meeeee07<small>Instagram मा follow / message गर्नुहोस्</small></span></a>
+<a class="contact-btn wa" id="waLink" href="https://wa.me/9779743309987" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-label="WhatsApp"><path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2z"/><path fill="#fff" transform="translate(5.4 5.4) scale(.55)" d="M6.62 10.8c1.39 2.75 3.75 5.11 6.5 6.5l2.16-2.16c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.62 0 1.12.5 1.12 1.12V20c0 .62-.5 1.12-1.12 1.12C10.45 21.12 2.88 13.55 2.88 4.12 2.88 3.5 3.38 3 4 3h3.38c.62 0 1.12.5 1.12 1.12 0 1.25.2 2.46.57 3.58.12.35.03.75-.24 1.02l-2.21 2.08z"/></svg></span><span>WhatsApp ma message gara<small>WhatsApp मा सिधै कुरा गर्नुहोस्</small></span></a>
+</div></section>
+</main>
+<footer>Korean EPS · कोरियन ईपीएस · हरेक दिन अभ्यास गर्नुहोस्, EPS पास गर्नुहोस्! <br><b>Made by Darshan</b> · <a href="#about" data-page="about">About</a> · <a href="#privacy" data-page="privacy">Privacy Policy</a> · <a href="#contact" data-page="contact">Contact</a></footer>
+<script src="data.js"></script>
+<script>
+applyAdminOverrides();
+kepsFetchRemote().then(changed=>{if(changed&&!sessionStorage.getItem('keps_remote_reloaded')){sessionStorage.setItem('keps_remote_reloaded','1');location.reload();}});
+let current=WORDS[0], known=0, learning=0, seen=new Set();
+const AUDIO={"안녕하세요": "audio/209bebae3eb7.mp3", "감사합니다": "audio/45c7f14c5f36.mp3", "죄송합니다": "audio/fa95ceeb0c84.mp3", "안녕히 가세요": "audio/f128ea6b12e6.mp3", "안녕히 계세요": "audio/9a30a37e1ebf.mp3", "어서 오세요": "audio/c3050c7e368b.mp3", "잘 지내요": "audio/2ef477600d69.mp3", "이름이 뭐예요?": "audio/ef0507a36522.mp3", "저는 네팔 사람입니다": "audio/5949804cd964.mp3", "만나서 반갑습니다": "audio/ba07dc6bb218.mp3", "괜찮아요": "audio/b9b706238042.mp3", "알겠습니다": "audio/74e4796a837e.mp3", "모르겠습니다": "audio/a0fe82df7958.mp3", "천천히 말해 주세요": "audio/6d268b03c2e1.mp3", "다시 말해 주세요": "audio/3f5478e12494.mp3", "공장": "audio/84cdc891f94b.mp3", "일": "audio/95e4313c7bc7.mp3", "근로자": "audio/165aca850990.mp3", "사장님": "audio/9d68f73c6768.mp3", "기계": "audio/cca4b45d107f.mp3", "작업": "audio/641ddfa5ec1a.mp3", "월급": "audio/8784a3de2fd5.mp3", "휴식": "audio/a4861d5fdb4b.mp3", "야근": "audio/0672f7ac30e1.mp3", "잔업": "audio/4cf2a324ccef.mp3", "출근": "audio/4b2cdf4ccd5b.mp3", "퇴근": "audio/4cf8fbfbedbb.mp3", "공구": "audio/caaa7e077d14.mp3", "상자": "audio/1cd26c8ffdc1.mp3", "제품": "audio/be7003e7ce79.mp3", "포장": "audio/6dd5c1808272.mp3", "검사": "audio/057092c64e5d.mp3", "불량": "audio/adf600fb4dea.mp3", "조립": "audio/936254015146.mp3", "운반": "audio/e0ff8c2c08ce.mp3", "무겁다": "audio/22492aeef4da.mp3", "가볍다": "audio/cf880c131180.mp3", "빠르다": "audio/ce120fc00c11.mp3", "느리다": "audio/97ba14cdd8f6.mp3", "조심하세요": "audio/b898cf8d6859.mp3", "안전": "audio/64346ef1b1ce.mp3", "위험": "audio/be3a65b11c23.mp3", "안전모": "audio/b67ed6106256.mp3", "장갑": "audio/6ce5849f371c.mp3", "마스크": "audio/d3cc5e97e528.mp3", "안전화": "audio/e05bfd183b7e.mp3", "보호안경": "audio/c108c3e12ca8.mp3", "화재": "audio/a6b1af209de6.mp3", "소화기": "audio/e3d73694ed18.mp3", "비상구": "audio/6c86a64bd30b.mp3", "금지": "audio/4e7bb80ac38f.mp3", "주의": "audio/e0898af12352.mp3", "다치다": "audio/f26ea403ac24.mp3", "아프다": "audio/d1691e0fcb9e.mp3", "병원": "audio/00536290cb52.mp3", "약": "audio/7737656d7010.mp3", "도와주세요": "audio/bf8eddfd5858.mp3", "전기": "audio/cb1bc35ceeb9.mp3", "밥": "audio/f56bae24a3f3.mp3", "물": "audio/3558e19de463.mp3", "김치": "audio/9f2e2dc4c669.mp3", "고기": "audio/0f6b92946cdb.mp3", "야채": "audio/1cebc3707dc8.mp3", "과일": "audio/6186e58085a8.mp3", "우유": "audio/54235ee0305e.mp3", "커피": "audio/06b2d89317cd.mp3", "맛있다": "audio/db7972856205.mp3", "맵다": "audio/4176c0b0e12d.mp3", "짜다": "audio/57fb892ae93a.mp3", "달다": "audio/2dfc381baeb6.mp3", "배고프다": "audio/a234a2e9beb8.mp3", "목마르다": "audio/743faca23e4e.mp3", "식당": "audio/87cdcf9389de.mp3", "아침": "audio/a45cabcadba8.mp3", "점심": "audio/8c884a727b72.mp3", "저녁": "audio/7ed29071b3cc.mp3", "집": "audio/4f15583cc4aa.mp3", "기숙사": "audio/76f4b2aa9bcc.mp3", "방": "audio/5c8c70c261a9.mp3", "친구": "audio/2e2bda5f943b.mp3", "가족": "audio/19fa45a1032d.mp3", "돈": "audio/728f9e6621b8.mp3", "은행": "audio/bbea9da1dc93.mp3", "시장": "audio/1a400842dad7.mp3", "버스": "audio/b9e1e36f0e27.mp3", "지하철": "audio/2a7ace43dcfb.mp3", "전화": "audio/dbc38cac9b09.mp3", "옷": "audio/96b1d30300e5.mp3", "신발": "audio/c4cd251cfad2.mp3", "날씨": "audio/451a758fec88.mp3", "춥다": "audio/77f24e3213b9.mp3", "덥다": "audio/1f75eaf2e148.mp3", "비": "audio/7120b736859f.mp3", "눈": "audio/0726db86e1da.mp3", "사랑": "audio/1be29cfd1cd1.mp3", "행복": "audio/98d4aec53c00.mp3", "피곤하다": "audio/eda8003808bc.mp3", "깨끗하다": "audio/5f286ab45685.mp3", "크다": "audio/dd0f1a89dca1.mp3", "작다": "audio/420b36b7aa43.mp3", "하나": "audio/558136bd171f.mp3", "둘": "audio/eca74f10001c.mp3", "셋": "audio/e4e5c4c3bf9d.mp3", "넷": "audio/c94b9f1fabda.mp3", "다섯": "audio/3d9bc8a0623b.mp3", "여섯": "audio/e9fc9ad101b5.mp3", "일곱": "audio/f0af7331e195.mp3", "여덟": "audio/2026d651c037.mp3", "아홉": "audio/4c1d5d08441e.mp3", "열": "audio/1de1d624091d.mp3", "오늘": "audio/e1e8a7b40216.mp3", "내일": "audio/0fd17ef79976.mp3", "어제": "audio/f269c1911caa.mp3", "시간": "audio/3f23fd871c66.mp3", "지금": "audio/50596b413c48.mp3", "몇 시예요?": "audio/2a67669933dd.mp3", "월요일": "audio/6787715bbb1e.mp3", "화요일": "audio/bff43de253c2.mp3", "수요일": "audio/f36964a9c308.mp3", "목요일": "audio/c9b38a0d65dc.mp3", "금요일": "audio/4def5de196c6.mp3", "토요일": "audio/46345320e49d.mp3", "일요일": "audio/90963b5c5621.mp3", "휴일": "audio/30bb5bad2915.mp3", "매일": "audio/73780bc1146c.mp3", "가방": "audio/d8c299ee9921.mp3", "나무": "audio/a1bf92ebb430.mp3", "다리": "audio/4286ddb807fe.mp3", "라면": "audio/6377d6bc30bc.mp3", "사람": "audio/61738cb6ca26.mp3", "택시": "audio/eb94d3f3dfe4.mp3", "포도": "audio/3a77b696adc5.mp3", "학교": "audio/09b9db30e2d1.mp3", "꼬리": "audio/9f9ddc0e2b7f.mp3", "딸기": "audio/63c6e936cd7e.mp3", "빵": "audio/c05823f6c0ab.mp3", "쌀": "audio/8f373ad2d011.mp3", "사과": "audio/7a56f5adb68e.mp3", "야구": "audio/b735412499b4.mp3", "어머니": "audio/e5b7109f3db3.mp3", "여자": "audio/932525c0dd6e.mp3", "오이": "audio/2eee030e2714.mp3", "요리": "audio/38cf8918141f.mp3", "우산": "audio/f7d7a660bc80.mp3", "유리": "audio/4c82b7a3ee75.mp3", "음식": "audio/4aa26310d3a4.mp3", "이름": "audio/6eb5cd03bff7.mp3", "개": "audio/1f31b296adeb.mp3", "얘기": "audio/b129e5cf6151.mp3", "게": "audio/c6ec4cbfc99d.mp3", "예쁘다": "audio/e78d115aaaf0.mp3", "과자": "audio/247938288624.mp3", "왜": "audio/0c98bf657d0e.mp3", "외국": "audio/03bc9ea5ca2e.mp3", "원": "audio/771dc376374d.mp3", "웨딩": "audio/a30a8b439a0c.mp3", "귀": "audio/6f866ee63502.mp3", "의사": "audio/cb1e84d6500a.mp3", "${esc(w.ko)}": "audio/61a683cb55e6.mp3", "${x[3]}": "audio/b92e9d2fe9a1.mp3", "스물": "audio/33717ee251a6.mp3", "서른": "audio/3710bd3ac682.mp3", "마흔": "audio/c69eb37bcf21.mp3", "쉰": "audio/cdc303b7830f.mp3", "예순": "audio/1e7a9b854ab6.mp3", "일흔": "audio/1d8444b9c64f.mp3", "여든": "audio/e2c1fa29bf69.mp3", "아흔": "audio/e4b641a935c3.mp3", "백": "audio/a6700dcfd6a2.mp3", "이": "audio/6f3ac5282496.mp3", "삼": "audio/b5203e6149de.mp3", "사": "audio/03622984130d.mp3", "오": "audio/01970ecb71a0.mp3", "육": "audio/4175a7a0f576.mp3", "칠": "audio/7a9370d9fcbd.mp3", "팔": "audio/0c9dc7c072fe.mp3", "구": "audio/e8ced87954c6.mp3", "십": "audio/d98fa28f4c2f.mp3", "이십": "audio/77804a099567.mp3", "삼십": "audio/39e8dedde023.mp3", "천": "audio/89c670fcc49c.mp3", "만": "audio/cd7bf747a181.mp3", "머리": "audio/10b2bd090da4.mp3", "얼굴": "audio/47fce18974c5.mp3", "코": "audio/85ecb0e8c727.mp3", "입": "audio/62368820ee32.mp3", "목": "audio/d5f69950832d.mp3", "어깨": "audio/e4c0d5f3c53a.mp3", "손": "audio/e0204577db22.mp3", "손가락": "audio/a2bdee2f8204.mp3", "발": "audio/8994d373cf61.mp3", "배": "audio/494a1a861638.mp3", "등": "audio/f941f867188a.mp3", "가슴": "audio/7443cf7933c6.mp3", "허리": "audio/9ed81ad21fa9.mp3", "무릎": "audio/bcbdaeadb75d.mp3", "혀": "audio/78cb68552ade.mp3", "머리카락": "audio/ad3d9834a257.mp3", "심장": "audio/079a9f96eb15.mp3", "피": "audio/7f93ed5ef486.mp3", "뼈": "audio/d45d66367494.mp3", "피부": "audio/131c697160d3.mp3", "감기": "audio/3812fdeb1549.mp3", "기침": "audio/f3e1b352e00a.mp3", "두통": "audio/e46883cfd6f6.mp3", "복통": "audio/f6e6f0723e53.mp3", "설사": "audio/ee2929bd4bf1.mp3", "상처": "audio/b510e81b9721.mp3", "붕대": "audio/07198dbb6059.mp3", "주사": "audio/b38c31d22659.mp3", "수술": "audio/3f4819f65341.mp3", "환자": "audio/593ecace777b.mp3", "간호사": "audio/deea607533d0.mp3", "약국": "audio/5d8963f4b580.mp3", "체온": "audio/3a6b3ee4194f.mp3", "혈압": "audio/394d7572c5f7.mp3", "문": "audio/0dadef774087.mp3", "창문": "audio/f2d48fa1b9a9.mp3", "벽": "audio/71837b888c19.mp3", "바닥": "audio/132db3d18037.mp3", "천장": "audio/3565aec9ac32.mp3", "계단": "audio/99c35b132bd8.mp3", "부엌": "audio/e7b55ed37d38.mp3", "화장실": "audio/745fe53118a3.mp3", "욕실": "audio/89a2b304320f.mp3", "침대": "audio/e724ec66e17f.mp3", "의자": "audio/2e34b8dfd674.mp3", "책상": "audio/79458c35713e.mp3", "소파": "audio/42e57391f6eb.mp3", "냉장고": "audio/9ece6896c4d5.mp3", "세탁기": "audio/bd7dafc4f76a.mp3", "에어컨": "audio/a44c2eb60c7e.mp3", "선풍기": "audio/8c39949aaa1c.mp3", "청소": "audio/9f25095899c3.mp3", "쓰레기": "audio/7ae42d5ac2d4.mp3", "열쇠": "audio/c2194459ac0c.mp3", "회사": "audio/87d89bd37af6.mp3", "우체국": "audio/46d46bd33733.mp3", "경찰서": "audio/b7dda0313c6a.mp3", "소방서": "audio/a22b1c759843.mp3", "공항": "audio/fa0677f84677.mp3", "역": "audio/5d99b3f1e2d6.mp3", "정류장": "audio/7c4386921e2a.mp3", "길": "audio/50534628d75a.mp3", "신호등": "audio/61beea407045.mp3", "기차": "audio/110ea3deb919.mp3", "비행기": "audio/10f4ff682e12.mp3", "자전거": "audio/ce8bac595b6f.mp3", "오토바이": "audio/e6069bea21b2.mp3", "자동차": "audio/9689a323d0d0.mp3", "트럭": "audio/093286580911.mp3", "지도": "audio/e0e3b473e109.mp3", "주소": "audio/45f7902cb1aa.mp3", "서류": "audio/7f014f26337a.mp3", "계약": "audio/f6d49a8906c0.mp3", "보너스": "audio/e7fffefc43cd.mp3", "세금": "audio/0e1efde3f912.mp3", "보험": "audio/26bb4ab8d6d6.mp3", "비자": "audio/f309987b2a89.mp3", "여권": "audio/77721b4c1c5d.mp3", "외국인등록증": "audio/3c4d7c00cf47.mp3", "근무": "audio/baddeb4df607.mp3", "휴가": "audio/4688d6b3212d.mp3", "지각": "audio/6e005e12039d.mp3", "결근": "audio/2a921c62542d.mp3", "회의": "audio/9c75f7ae999b.mp3", "보고": "audio/ea0c1f9d9500.mp3", "전화번호": "audio/ba8df02322a2.mp3", "이메일": "audio/af9b1ee2c145.mp3", "컴퓨터": "audio/c5c36583dc91.mp3", "프린터": "audio/117d8ac01268.mp3", "복사": "audio/6acf7ad6e797.mp3", "서명": "audio/c806dc461858.mp3", "가다": "audio/efb0dbba297f.mp3", "오다": "audio/c713b1c037ea.mp3", "먹다": "audio/a8d7fa09a2fa.mp3", "마시다": "audio/5430e6b709b9.mp3", "자다": "audio/a1b6522e559e.mp3", "일어나다": "audio/b6e78fc82701.mp3", "일하다": "audio/8bbd07e6512c.mp3", "공부하다": "audio/de0a26de455c.mp3", "말하다": "audio/7109575bcb72.mp3", "듣다": "audio/31bfb61435b5.mp3", "보다": "audio/ba170c3d5931.mp3", "읽다": "audio/bb41176472a5.mp3", "쓰다": "audio/b6aa6119faf1.mp3", "사다": "audio/cac1d3391c29.mp3", "팔다": "audio/c892a9bbed4c.mp3", "만들다": "audio/49aced47b88e.mp3", "열다": "audio/c7c397f57f1e.mp3", "닫다": "audio/9fe65542d11c.mp3", "앉다": "audio/b25022148f38.mp3", "서다": "audio/a484ce13e5a7.mp3", "걷다": "audio/b2a554728020.mp3", "뛰다": "audio/c87d1961ef0d.mp3", "운전하다": "audio/49d90d2c3073.mp3", "요리하다": "audio/4e0195ee5c65.mp3", "청소하다": "audio/0b2b1dbf344e.mp3", "좋다": "audio/ba40a6d673b6.mp3", "나쁘다": "audio/aa62530448f7.mp3", "많다": "audio/15b67567361f.mp3", "적다": "audio/06438f781a18.mp3", "비싸다": "audio/2cda3f7dc649.mp3", "싸다": "audio/efc76b3b3486.mp3", "새롭다": "audio/955527a62dbc.mp3", "오래되다": "audio/51194ec2e06b.mp3", "어렵다": "audio/39490e872ca8.mp3", "쉽다": "audio/961454ffda61.mp3", "바쁘다": "audio/e3f820b59efd.mp3", "한가하다": "audio/7239b1b30e29.mp3", "조용하다": "audio/7c1899352d43.mp3", "시끄럽다": "audio/1e3a4b7e16ba.mp3", "밝다": "audio/52e7ed6c2988.mp3", "어둡다": "audio/098038daf5bb.mp3", "무섭다": "audio/dba77a38f70b.mp3", "재미있다": "audio/4c339009e05d.mp3", "맛없다": "audio/4f3856508441.mp3", "친절하다": "audio/947d559f7911.mp3", "국": "audio/e718ce8ae5b2.mp3", "계란": "audio/d2e02c588da9.mp3", "닭고기": "audio/017a13a420cf.mp3", "돼지고기": "audio/2b0a7549b20f.mp3", "소고기": "audio/a6366aa12d7c.mp3", "생선": "audio/16d7cd28c171.mp3", "양파": "audio/e1a153b793ce.mp3", "마늘": "audio/2ca3117dc72e.mp3", "감자": "audio/0587609c9a31.mp3", "고구마": "audio/e5dcb9dfad60.mp3", "당근": "audio/16a8cbbd01e5.mp3", "토마토": "audio/40ec10014efc.mp3", "바나나": "audio/7913d8b210e0.mp3", "수박": "audio/fbd7f7fef733.mp3", "소금": "audio/8da259279317.mp3", "설탕": "audio/37eb60f1fc26.mp3", "기름": "audio/3df4f3b45e43.mp3", "간장": "audio/5607f6461849.mp3", "산": "audio/264c7ad737b5.mp3", "강": "audio/c32d3aa260e2.mp3", "바다": "audio/3c62fdd8a3b1.mp3", "호수": "audio/d4ff32b349aa.mp3", "꽃": "audio/e6344f656751.mp3", "풀": "audio/b4a059358393.mp3", "하늘": "audio/ca2c7e52f2dc.mp3", "구름": "audio/684932344a25.mp3", "바람": "audio/031fefa02685.mp3", "태양": "audio/8cf8d83c2504.mp3", "달": "audio/500ea436be53.mp3", "별": "audio/763f71382fe2.mp3", "봄": "audio/5b41570620e5.mp3", "여름": "audio/38fe8860c575.mp3", "가을": "audio/3be81a08bef3.mp3", "겨울": "audio/00fe72ee500f.mp3", "더위": "audio/7a2987d5d0f8.mp3", "추위": "audio/422bb3efb4ca.mp3", "가격": "audio/8ecfb74a1074.mp3", "할인": "audio/76c2df565343.mp3", "현금": "audio/948cb23360fc.mp3", "카드": "audio/7e9cf38c8c75.mp3", "영수증": "audio/88f057237cf3.mp3", "가게": "audio/fc79037e7087.mp3", "슈퍼": "audio/f422d10c7590.mp3", "백화점": "audio/4045d68c9cf4.mp3", "바지": "audio/922090ea30ab.mp3", "치마": "audio/9bbadf243528.mp3", "모자": "audio/902ba1a96caa.mp3", "안경": "audio/a334f3a05bb0.mp3", "시계": "audio/960ebc65e153.mp3", "휴대폰": "audio/65c774edd180.mp3", "충전기": "audio/89241da8f172.mp3", "배터리": "audio/f9dd3ff4c25c.mp3", "아버지": "audio/0e2734d13472.mp3", "형": "audio/7b752ccf7b86.mp3", "누나": "audio/ee969c1f23da.mp3", "동생": "audio/7d7bbe029bca.mp3", "아들": "audio/dfdfe2db83e6.mp3", "딸": "audio/94455dff0f41.mp3", "남편": "audio/c1cedd319ee5.mp3", "아내": "audio/407838ca3844.mp3", "할아버지": "audio/faf26a26ae2e.mp3", "할머니": "audio/98be252fbd92.mp3", "아기": "audio/d6d5c69c36e9.mp3", "남자": "audio/c06efad960e2.mp3", "학생": "audio/556de60aecb1.mp3", "선생님": "audio/9564f603baee.mp3", "농부": "audio/46ac4717e437.mp3", "요리사": "audio/d2b7e3b9fb29.mp3", "운전기사": "audio/cd5964ae76fa.mp3", "밤": "audio/5eb472a7598f.mp3", "낮": "audio/ce360031a29a.mp3", "새벽": "audio/12e4a7de4f6e.mp3", "오전": "audio/bb3c88b833d0.mp3", "오후": "audio/aefb9b6ffa0b.mp3", "주말": "audio/cdd7eab0bf31.mp3", "평일": "audio/b7ae7002ea40.mp3", "작년": "audio/ce6b44f41a10.mp3", "올해": "audio/a712a53b1cb7.mp3", "내년": "audio/426f9c4d2e27.mp3", "지난달": "audio/387ccba49e3f.mp3", "이번 달": "audio/35cb7d547693.mp3", "다음 달": "audio/56cafa6c4048.mp3", "생일": "audio/2c3cbfe53cb1.mp3", "약속": "audio/ccf987b46990.mp3", "일정": "audio/561135d37927.mp3"};
+function speak(t){try{const b=event&&event.currentTarget;if(b&&b.classList&&b.textContent.includes('सुन्नुहोस्')){const o=b.textContent;b.textContent=' बज्दैछ...';setTimeout(()=>{b.textContent=o;},900);}}catch(e){}try{const f=AUDIO[t];if(f){const a=new Audio(f);a.play().catch(()=>onlineSpeak(t));return;}onlineSpeak(t);}catch(e){onlineSpeak(t)}}
+function onlineSpeak(t){try{const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(t));a.play().catch(()=>tts(t));}catch(e){tts(t)}}
+function tts(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ko'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function wordCard(w){return `<div class="word"><span class="spark">✦</span><div class="ko">${esc(w.ko)}</div><div class="rom">${esc(w.rom)}</div><div class="ne">${esc(w.ne)}</div><div class="en">${esc(w.en)}</div><span class="cat">${esc(w.cat)}</span><br><button class="speak" onclick="speak('${esc(w.ko)}')">सुन्नुहोस्</button></div>`}
+// Daily 10: admin le chhaneko bhaye tyahi, natra date-seeded auto
+(function(){document.getElementById('dailyGrid').innerHTML=kepsDailyWords().map(w=>wordCard(w)).join('');})();
+// Flashcards
+function showCard(w){current=w;document.getElementById('card').classList.remove('flipped');
+fKo.textContent=w.ko;fRom.textContent=w.rom;fNe.textContent=w.ne;fEn.textContent=w.en;fCat.textContent=w.cat;
+fProg.textContent=`Aauchha: ${known} · Ajhai sikdai: ${learning} · हेरिएको: ${seen.size}/${WORDS.length}`;}
+function nextCard(){let w;do{w=WORDS[Math.floor(Math.random()*WORDS.length)]}while(w===current&&WORDS.length>1);seen.add(w.ko);showCard(w);}
+function mark(ok){if(ok)known++;else learning++;nextCard();}
+seen.add(WORDS[0].ko);showCard(WORDS[0]);
+// Word list
+const cats=[...new Set(WORDS.map(w=>w.cat))];
+catFilter.innerHTML='<option value="">सबै Category</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+document.getElementById('statWords').textContent=WORDS.length;
+document.getElementById('statCats').textContent=cats.length;
+function renderChips(){const cur=catFilter.value;catChips.innerHTML='<button type="button" class="chip'+(!cur?' active':'')+'" onclick="pickCat(\'\')">सबै<small>'+WORDS.length+'</small></button>'+cats.map(c=>{const n=WORDS.filter(w=>w.cat===c).length;return '<button type="button" class="chip'+(cur===c?' active':'')+'" onclick="pickCat(this.dataset.cat)" data-cat="'+esc(c)+'">'+esc(c)+'<small>'+n+'</small></button>'}).join('');}
+function pickCat(c){catFilter.value=c;_showAll=false;renderList();}
+let _searchTimer=null,_showAll=false;
+function debouncedRenderList(){_showAll=false;clearTimeout(_searchTimer);_searchTimer=setTimeout(renderList,180);}
+function clearSearch(){search.value='';catFilter.value='';_showAll=false;renderList();search.focus();}
+function showAllWords(){_showAll=true;renderList();}
+function renderList(){clearTimeout(_searchTimer);if(window.renderChips)renderChips();const q=search.value.trim().toLowerCase(),c=catFilter.value;
+const r=WORDS.filter(w=>(!c||w.cat===c)&&(!q||(w.ko+w.rom+w.ne+w.en+w.cat).toLowerCase().includes(q)));
+count.textContent=r.length+' / '+WORDS.length+' शब्द';
+if(!r.length){list.innerHTML='<div class="empty"><div class="big-ic">✦</div><p><b>केही भेटिएन</b><br>अर्को शब्द लेखेर खोज्नुहोस्, वा सबै शब्द हेर्नुहोस्।</p><button class="alt" onclick="clearSearch()">सबै शब्द देखाउनुहोस्</button></div>';return;}
+const LIMIT=120,shown=_showAll?r:r.slice(0,LIMIT);
+list.innerHTML=shown.map(wordCard).join('')+(r.length>shown.length?'<div class="show-more"><button class="alt" onclick="showAllWords()">अझै '+(r.length-shown.length)+' शब्द देखाउनुहोस्</button></div>':'');}
+renderList();
+// Quiz
+let quiz=[],qi=0,score=0;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){if(WORDS.length<4){quizBox.innerHTML='<div class="empty"><div class="big-ic">✦</div><p>Quiz का लागि शब्द पुगेन।</p></div>';return;}quiz=shuffle(WORDS).slice(0,10);qi=0;score=0;showQ();}
+function showQ(){const w=quiz[qi];const opts=shuffle([w,...shuffle(WORDS.filter(x=>x!==w)).slice(0,3)]);
+quizBox.innerHTML=`<p class="progress">Question ${qi+1}/10 · Score: ${score}</p><div class="ko" style="text-align:center;font-size:2rem">${esc(w.ko)}</div><p style="text-align:center" class="rom">${esc(w.rom)} <button class="speak" onclick="speak('${esc(w.ko)}')"></button></p>`+
+opts.map(o=>`<button class="opt" onclick="answer(this,'${esc(o.ne)}','${esc(w.ne)}')">${esc(o.ne)}</button>`).join('');}
+function answer(btn,pick,correct){document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});
+if(pick===correct)score++;else btn.classList.add('wrong');
+setTimeout(()=>{qi++;qi<10?showQ():quizBox.innerHTML=`<h3 style="text-align:center">Score: ${score}/10</h3><p style="text-align:center">${score>=8?'धेरै राम्रो!':score>=5?'राम्रो छ, अभ्यास जारी राख्नुहोस्':'फेरि अभ्यास गरेर try गर्नुहोस्'}</p><div class="row"><button onclick="startQuiz()">फेरि Quiz →</button></div>`;},900);}
+
+// EPS Model questions
+let mq=[],mi=0,mscore=0;
+function startModel(){if(!MODEL.length){modelBox.innerHTML='<div class="empty"><div class="big-ic">✦</div><p>अहिले model प्रश्न छैन।</p></div>';return;}mq=shuffle(MODEL);mi=0;mscore=0;showModel();}
+function showModel(){const q=mq[mi];modelBox.innerHTML=`<p class="progress">प्रश्न ${mi+1}/${mq.length} · Score: ${mscore}</p><p style="font-size:1.15rem;font-weight:700">${esc(q.q)}</p>`+q.o.map((o,i)=>`<button class="opt" onclick="answerModel(this,${i})">${i+1}. ${esc(o)}</button>`).join('')+`<div id="modelExp"></div>`;}
+function answerModel(btn,i){const q=mq[mi];document.querySelectorAll('#modelBox .opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct')});if(i===q.a)mscore++;else btn.classList.add('wrong');document.getElementById('modelExp').innerHTML=`<p style="background:#eaf0ff;border-radius:12px;padding:12px">${esc(q.e)}</p><div class="row"><button onclick="nextModel()">${mi+1<mq.length?'अर्को प्रश्न →':'नतिजा हेर्नुहोस्'}</button></div>`;}
+function nextModel(){mi++;if(mi<mq.length)showModel();else modelBox.innerHTML=`<h3 style="text-align:center">Score: ${mscore}/${mq.length}</h3><p style="text-align:center">${mscore>=16?'धेरै राम्रो! EPS का लागि तयार हुँदै हुनुहुन्छ':mscore>=10?'राम्रो छ, अभ्यास जारी राख्नुहोस्':'शब्द सूची पढेर फेरि try गर्नुहोस्'}</p><div class="row"><button onclick="startModel()">फेरि Model प्रश्न →</button></div>`;}
+// Listening test
+let lq=[],li=0,lscore=0;
+function startListen(){lq=shuffle(WORDS.filter(w=>AUDIO[w.ko])).slice(0,10);if(lq.length<4||WORDS.length<4){listenBox.innerHTML='<div class="empty"><div class="big-ic">✦</div><p>Listening का लागि शब्द पुगेन।</p></div>';return;}li=0;lscore=0;showListen();}
+function showListen(){const w=lq[li];const opts=shuffle([w,...shuffle(WORDS.filter(x=>x!==w&&x.ne!==w.ne)).slice(0,3)]);listenBox.innerHTML=`<p class="progress">Question ${li+1}/10 · Score: ${lscore}</p><div style="text-align:center;margin:18px 0"><button style="font-size:1.3rem;padding:18px 28px;border-radius:999px" onclick="speak('${esc(w.ko)}')">सुन्नुहोस्</button></div><p style="text-align:center" class="sub">सुनेको शब्दको सही नेपाली अर्थ छान्नुहोस्</p>`+opts.map(o=>`<button class="opt" onclick="answerListen(this,'${esc(o.ne)}','${esc(w.ne)}','${esc(w.ko)}')">${esc(o.ne)}</button>`).join('');setTimeout(()=>speak(w.ko),300);}
+function answerListen(btn,pick,correct,ko){document.querySelectorAll('#listenBox .opt').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});if(pick===correct)lscore++;else btn.classList.add('wrong');setTimeout(()=>{li++;if(li<10)showListen();else listenBox.innerHTML=`<h3 style="text-align:center">Score: ${lscore}/10</h3><p style="text-align:center">${lscore>=8?'धेरै राम्रो सुनाइ!':lscore>=5?'राम्रो छ, अभ्यास जारी राख्नुहोस्':'फेरि अभ्यास गरेर try गर्नुहोस्'}</p><div class="row"><button onclick="startListen()">फेरि Listening →</button></div>`;},1200);}
+
+// Hangul (Nepali)
+const CONS=[
+['ㄱ','ग / क','g/k','가방','gabang','झोला'],
+['ㄴ','न','n','나무','namu','रुख'],
+['ㄷ','द / त','d/t','다리','dari','पुल / खुट्टा'],
+['ㄹ','र / ल','r/l','라면','ramyeon','चाउचाउ (रामेन)'],
+['ㅁ','म','m','물','mul','पानी'],
+['ㅂ','ब / प','b/p','밥','bap','भात / खाना'],
+['ㅅ','स','s','사람','saram','मान्छे'],
+['ㅇ','ङ / (सुरुमा आवाज छैन)','ng / -','우유','uyu','दूध'],
+['ㅈ','ज','j','집','jip','घर'],
+['ㅊ','छ','ch','친구','chingu','साथी'],
+['ㅋ','ख','k','커피','keopi','कफी'],
+['ㅌ','थ','t','택시','taeksi','ट्याक्सी'],
+['ㅍ','फ','p','포도','podo','अङ्गुर'],
+['ㅎ','ह','h','학교','hakgyo','विद्यालय']];
+const DCONS=[
+['ㄲ','क्क (कडा क)','kk','꼬리','kkori','पुच्छर'],
+['ㄸ','ट्ट (कडा त)','tt','딸기','ttalgi','स्ट्रबेरी'],
+['ㅃ','प्प (कडा प)','pp','빵','ppang','रोटी / पाउरोटी'],
+['ㅆ','स्स (कडा स)','ss','쌀','ssal','चामल'],
+['ㅉ','ज्ज (कडा ज)','jj','짜다','jjada','नुनिलो']];
+const VOWS=[
+['ㅏ','आ','a','사과','sagwa','स्याउ'],
+['ㅑ','या','ya','야구','yagu','बेसबल'],
+['ㅓ','अ','eo','어머니','eomeoni','आमा'],
+['ㅕ','य','yeo','여자','yeoja','महिला / केटी'],
+['ㅗ','ओ','o','오이','oi','काँक्रो'],
+['ㅛ','यो','yo','요리','yori','खाना पकाउने काम'],
+['ㅜ','ऊ','u','우산','usan','छाता'],
+['ㅠ','यू','yu','유리','yuri','सिसा / काँच'],
+['ㅡ','उ','eu','음식','eumsik','खाना'],
+['ㅣ','ई','i','이름','ireum','नाम'],
+['ㅐ','ए','ae','개','gae','कुकुर'],
+['ㅒ','ये','yae','얘기','yaegi','कुराकानी'],
+['ㅔ','ए','e','게','ge','गँगटो'],
+['ㅖ','ये','ye','예쁘다','yeppeuda','राम्री / सुन्दर'],
+['ㅘ','वा','wa','과자','gwaja','बिस्कुट / खाजा'],
+['ㅙ','वे','wae','왜','wae','किन'],
+['ㅚ','वे / ओए','oe','외국','oeguk','विदेश'],
+['ㅝ','व','wo','원','won','वन (कोरियन पैसा)'],
+['ㅞ','वे','we','웨딩','weding','विवाह'],
+['ㅟ','वी','wi','귀','gwi','कान'],
+['ㅢ','उई','ui','의사','uisa','डाक्टर']];
+function chart(id,data){document.getElementById(id).innerHTML=data.map(x=>`<div class="hcard"><div class="letter">${x[0]}</div><div class="nepron">${x[1]}</div><div class="ex"><span class="exko">${x[3]}</span><div class="exne">${x[5]}</div><button class="speak" onclick="speak('${x[3]}')">सुन्नुहोस्</button></div></div>`).join('');}
+chart('cons',CONS);chart('dcons',DCONS);chart('vows',VOWS);
+
+// --- Separate pages (hash routing) ---
+const PAGES=['daily','flash','words','quiz','model','listening','hangul','about','privacy','contact'];
+function showPage(){
+  let id=(location.hash||'#daily').slice(1);
+  if(!PAGES.includes(id)) id='daily';
+  PAGES.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));
+  document.querySelectorAll('nav a[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',showPage);
+showPage();
+</script>
+
+<script>
+function hideSplash(){var e=document.getElementById('splash');if(!e)return;e.classList.add('hide');setTimeout(function(){e.remove()},500);try{sessionStorage.setItem('kepsSplash','1')}catch(_){}}
+try{if(sessionStorage.getItem('kepsSplash')){var _s=document.getElementById('splash');if(_s)_s.remove();}else{setTimeout(hideSplash,1600);}}catch(_){setTimeout(hideSplash,1600);}
+</script>
+</body>
+</html>
